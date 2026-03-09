@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trịnh Thị Quỳnh Nhi - Profile Sống Động</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS để tạo kiểu dáng sinh động */
+        * {
+            box-sizing: border-box; /* Đảm bảo padding không làm tăng kích thước */
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif; /* Sử dụng font mới */
+            background-color: #fce4ec; /* Giữ màu hồng nhạt */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Căn giữa theo chiều dọc */
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px; /* Tăng padding */
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.15); /* Bóng hồng đậm sâu hơn */
+            border-radius: 15px; /* Bo tròn góc thẻ mạnh hơn */
+            text-align: center;
+            border: 5px double #f8bbd0; /* Viền kép kiểu thể thao */
+            position: relative;
+            overflow: hidden; /* Đảm bảo các hiệu ứng hover không tràn ra ngoài */
+        }
+
+        /* --- PHẦN CSS MỚI CHO HÌNH ẢNH (SINH ĐỘNG HƠN) --- */
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 160px; /* Tăng kích thước ảnh một chút */
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid white; /* Viền trong màu trắng */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Bóng quanh ảnh */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Hiệu ứng chuyển động */
+            cursor: pointer;
+        }
+
+        /* Thêm hiệu ứng halo quanh ảnh */
+        .profile-img-container::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f8bbd0, #d81b60);
+            z-index: -1;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Hiệu ứng di chuột vào ảnh */
+        .profile-img-container:hover .profile-img {
+            transform: scale(1.05); /* Ảnh to lên một chút */
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3); /* Bóng hồng đậm hơn */
+        }
+        .profile-img-container:hover::after {
+            opacity: 1; /* Halo nổi bật lên */
+        }
+/* --------------------------------- */
+
+        h1 {
+            color: #b0104e; /* Màu hồng đậm hơn, mạnh mẽ hơn */
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            text-transform: uppercase; /* In hoa tên */
+            letter-spacing: 1px; /* Tăng khoảng cách chữ */
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #d81b60; /* Giữ màu các tiêu đề mục */
+            border-bottom: 3px solid #f8bbd0;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            font-size: 1.3em;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        ul {
+            list-style-type: none; /* Bỏ dấu chấm tròn mặc định */
+            padding-left: 0;
+            margin-left: 0;
+            text-align: left;
+        }
+
+        /* Kiểu dáng cho danh sách sở thích */
+        .hobby-list li {
+            background-color: #fdf2f6; /* Màu nền nhẹ cho từng mục */
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            cursor: default;
+        }
+
+        .hobby-list li:hover {
+            transform: translateX(5px); /* Di chuyển nhẹ sang phải */
+            background-color: #fbe9f0; /* Nền đậm hơn khi di chuột */
+        }
+
+        /* Tạo kiểu cho dấu chấm trước mỗi mục */
+        .hobby-list li::before {
+            content: "◆"; /* Dùng dấu kim cương thể thao */
+            color: #d81b60;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        /* --- SỞ THÍCH ĐẶC BIỆT --- */
+        .hobby-special {
+            color: #b0104e !important;
+            font-weight: bold;
+            background: linear-gradient(90deg, #fce4ec, #f8bbd0) !important; /* Hiệu ứng nền đặc biệt */
+            border-left: 4px solid #d81b60;
+        }
+
+        p {
+            line-height: 1.8; /* Tăng khoảng cách dòng cho dễ đọc */
+            text-align: justify;
+            color: #444; /* Màu chữ xám đen dễ đọc */
+            margin-bottom: 18px;
+            font-size: 0.95em;
+        }
+
+        .info-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .info-list li {
+            display: flex;
+            background-color: transparent; /* Bỏ nền của danh sách info */
+            padding: 5px 0;
+        }
+
+        .info-list li:hover {
+            transform: none; /* Bỏ hiệu ứng hover của danh sách info */
+        }
+        .info-list li::before {
+            content: ""; /* Bỏ dấu kim cương của danh sách info */
+        }
+
+        .info-list li b {
+            display: inline-block;
+            width: 100px;
+            flex-shrink: 0;
+            color: #d81b60; /* Màu tên mục */
+        }
+/* Thêm một footer nhỏ sinh động */
+        .footer-note {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="profile-img-container">
+        <img src="quynhnhi.jpg" alt="Hình ảnh Trịnh Thị Quỳnh Nhi" class="profile-img">
+    </div>
+    
+    <h1>Trịnh Thị Quỳnh Nhi</h1>
+
+    <h2>Thông tin cá nhân</h2>
+    <ul class="info-list">
+        <li><b>Họ và tên:</b> Trịnh Thị Quỳnh Nhi</li>
+        <li><b>Tuổi:</b> 19</li>
+        <li><b>Nghề nghiệp:</b> Học sinh cấp ba</li>
+        <li><b>Quê quán:</b> Bình Thuận</li>
+    </ul>
+
+    <h2>Tiểu sử</h2>
+    <p>
+        Tôi tên là **Trịnh Thị Quỳnh Nhi**, hiện là học sinh tại Trường THPT Hàm Tân. Mình hiện đang sinh sống và học tập tại quê hương Bình Thuận đầy nắng và gió.
+    </p>
+    <p>
+        Là một người **hoà đồng, thân thiện và năng động**, mình luôn thích gặp gỡ nhiều bạn bè, học hỏi và giao lưu để phát triển bản thân mỗi ngày. Mình cực kì thích tham gia các hoạt động thể thao của nhà trường để rèn luyện sức khỏe, phát triển kỹ năng và tích lũy kinh nghiệm sống.
+    </p>
+
+    <h2>Sở thích</h2>
+    <ul class="hobby-list"> 
+        <li>Chạy bộ</li>
+        <li>Cầu lông</li>
+        <li>Du lịch</li>
+        <li>Nghe nhạc</li>
+        <li>Đi chơi cùng bạn bè</li>
+        <li>Ngắm biển</li>
+        <li>Xem phim</li>
+        <li>Tập thể dục</li>
+        <li class="hobby-special">⚔️ Đặc biệt là Võ Cổ Truyền ⚔️</li>
+    </ul>
+
+    <h2>Ước mơ tương lai</h2>
+    <p>
+       Mình luôn khao khát phát triển bản thân không ngừng để đạt được những ước mơ mà mình mong muốn. Mình quyết tâm thực hiện những mục tiêu đã đặt ra để có một tương lai thật rực rỡ và ý nghĩa.
+    </p>
+
+    <div class="footer-note">
+        Trang web này là bài tập thực hành môn Tin học – Nơi mình làm quen với thiết kế Web bằng HTML & CSS.
+    </div>
+</div>
+
+</body>
+</html>
